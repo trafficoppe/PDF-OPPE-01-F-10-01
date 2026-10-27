@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>รายงานสรุปผลการประเมินและควบคุมงานจ้างเหมารักษาความปลอดภัย</title>
+  
+  <link rel="stylesheet" href="shared-page.css">
+  <link rel="stylesheet" href="style.css">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+</head>
+<body>
+  <!-- แถบเครื่องมือ -->
+  <div class="no-print toolbar">
+    <label for="monthPicker">เลือกเดือนที่ต้องการดึงข้อมูล: </label>
+    <input type="month" id="monthPicker" onchange="updateReport()" style="font-family: 'Sarabun'; font-size: 15px; padding: 5px 10px; border-radius: 4px; border: 1px solid #ccc; cursor: pointer;">
+    <button onclick="window.print()" class="print-btn">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+  </div>
+
+  <!-- ================= หน้าเอกสาร (รวมเป็นหน้าเดียวให้เนื้อหาไหลอัตโนมัติ) ================= -->
+  <div class="page">
+    
+    <!-- ส่วนหัวเอกสาร -->
+    <table style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 0; margin-top: 0;">
+      <tr>
+        <td style="width: 33.33%; border: none;"></td>
+        <td style="width: 33.33%; text-align: center; border: none; vertical-align: top;">
+          <img src="logo-MU.png" alt="โลโก้มหาวิทยาลัยมหิดล" style="width: 2.5cm; height: auto;">
+        </td>
+        <td style="width: 33.33%; border: none; vertical-align: top; padding-right: 0;">
+          <div style="text-align: right; font-size: 16pt; line-height: 1.15; white-space: nowrap;">
+            <br><br>
+            งานจราจรและความปลอดภัย<br>
+            กองกายภาพและสิ่งแวดล้อม<br>
+            สำนักงานอธิการบดี มหาวิทยาลัยมหิดล<br>
+            โทร 02-441-4400 ต่อ 1253
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- ส่วนข้อมูลเอกสาร -->
+    <table style="width: 100%; border: none; font-size: 16pt; margin-bottom: 5px; line-height: 1.25; border-collapse: collapse;">
+      <tr>
+        <td style="width: 1%; white-space: nowrap; vertical-align: top; border: none; padding: 0 10px 0 0;">ที่</td>
+        <td style="vertical-align: top; border: none; padding: 0;"></td>
+      </tr>
+      <tr>
+        <td style="width: 1%; white-space: nowrap; vertical-align: top; border: none; padding: 0 10px 0 0;">วันที่</td>
+        <td style="vertical-align: top; border: none; padding: 0;"></td>
+      </tr>
+      <tr>
+        <td style="width: 1%; white-space: nowrap; vertical-align: top; border: none; padding: 0 10px 0 0;">เรื่อง</td>
+        <td style="vertical-align: top; border: none; padding: 0;">
+          รายงานสรุปผลการประเมินและควบคุมงานจ้างเหมารักษาความปลอดภัย ประจำเดือน <span id="subjectMonthText"></span>
+        </td>
+      </tr>
+      <tr>
+        <td style="width: 1%; white-space: nowrap; vertical-align: top; border: none; padding: 0 10px 0 0;">เรียน</td>
+        <td style="vertical-align: top; border: none; padding: 0;">ผู้อำนวยการกองกายภาพและสิ่งแวดล้อม</td>
+      </tr>
+    </table>
+
+    <div class="indent-para">
+      ตามที่ งานจราจรและความปลอดภัย ได้รับมอบหมายให้ดำเนินการกำกับดูแล ควบคุม และประเมินผลการปฏิบัติงานของบริษัทรักษาความปลอดภัยในพื้นที่มหาวิทยาลัยมหิดล จำนวน 6 สัญญาจ้าง นั้น
+    </div>
+    <div class="indent-para">
+      ในการนี้ งานจราจรและความปลอดภัย ได้ดำเนินการตรวจสอบและประเมินผลการปฏิบัติงานของบริษัทผู้รับจ้าง ประจำเดือน <span id="monthText">......................</span> เสร็จสิ้นเป็นที่เรียบร้อยแล้ว โดยภาพรวมผลการปฏิบัติงาน มีรายละเอียดต่อไปนี้
+    </div>
+
+    <!-- ตารางที่ 1 -->
+    <div class="sub-title">1. ด้านการจัดอัตรากำลัง</div>
+    <table class="doc-table doc-table-sec">
+      <thead>
+        <tr>
+          <th style="width: 10%;">ลำดับ</th>
+          <th style="width: 30%;">พื้นที่รับผิดชอบ</th>
+          <th style="width: 20%;">อัตราตามสัญญา<br>(คน/วัน)</th>
+          <th style="width: 20%;">การขาด/ทิ้งจุด<br>(ครั้ง)</th>
+          <th style="width: 20%;">สถานะการจัดกำลังพล</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td style="text-align: left; padding-left: 10px;">ส่วนกลาง</td><td id="staff-quota-1"></td><td id="staff-miss-1"></td><td id="staff-status-1"></td></tr>
+        <tr><td>2</td><td style="text-align: left; padding-left: 10px;">อาคารสิริวิทยา</td><td id="staff-quota-2"></td><td id="staff-miss-2"></td><td id="staff-status-2"></td></tr>
+        <tr><td>3</td><td style="text-align: left; padding-left: 10px;">ศูนย์การเรียนรู้มหิดล</td><td id="staff-quota-3"></td><td id="staff-miss-3"></td><td id="staff-status-3"></td></tr>
+        <tr><td>4</td><td style="text-align: left; padding-left: 10px;">มหิดลสิทธาคาร</td><td id="staff-quota-4"></td><td id="staff-miss-4"></td><td id="staff-status-4"></td></tr>
+        <tr><td>5</td><td style="text-align: left; padding-left: 10px;">สิรีรุกขชาติ</td><td id="staff-quota-5"></td><td id="staff-miss-5"></td><td id="staff-status-5"></td></tr>
+        <tr><td>6</td><td style="text-align: left; padding-left: 10px;">หอพักนักศึกษา</td><td id="staff-quota-6"></td><td id="staff-miss-6"></td><td id="staff-status-6"></td></tr>
+      </tbody>
+    </table>
+
+    <!-- ตารางที่ 2 -->
+    <div class="sub-title">2. ด้านการตรวจตราและลาดตระเวน</div>
+    <table class="doc-table doc-table-sec">
+      <thead>
+        <tr>
+          <th style="width: 10%;">ลำดับ</th>
+          <th style="width: 35%;">พื้นที่รับผิดชอบ</th>
+          <th style="width: 25%;">เป้าหมายการ<br>สแกน (ครั้ง/<br>เดือน)</th>
+          <th style="width: 15%;">สแกนจริง<br>(ครั้ง)</th>
+          <th style="width: 15%;">คิดเป็น (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td style="text-align: left; padding-left: 10px;">ส่วนกลาง</td><td id="scan-quota-1">450</td><td id="scan-actual-1"></td><td id="scan-percent-1"></td></tr>
+        <tr><td>2</td><td style="text-align: left; padding-left: 10px;">อาคารสิริวิทยา</td><td id="scan-quota-2">360</td><td id="scan-actual-2"></td><td id="scan-percent-2"></td></tr>
+        <tr><td>3</td><td style="text-align: left; padding-left: 10px;">ศูนย์การเรียนรู้มหิดล</td><td id="scan-quota-3">180</td><td id="scan-actual-3"></td><td id="scan-percent-3"></td></tr>
+        <tr><td>4</td><td style="text-align: left; padding-left: 10px;">มหิดลสิทธาคาร</td><td id="scan-quota-4">196</td><td id="scan-actual-4"></td><td id="scan-percent-4"></td></tr>
+        <tr><td>5</td><td style="text-align: left; padding-left: 10px;">สิรีรุกขชาติ</td><td id="scan-quota-5">630</td><td id="scan-actual-5"></td><td id="scan-percent-5"></td></tr>
+        <tr><td>6</td><td style="text-align: left; padding-left: 10px;">หอพักนักศึกษา</td><td id="scan-quota-6">330</td><td id="scan-actual-6"></td><td id="scan-percent-6"></td></tr>
+      </tbody>
+    </table>
+    <br>
+
+    <!-- ตารางที่ 3 -->
+    <div class="sub-title">3. รายงานการปรับเงินค่าจ้าง</div>
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>ลำดับ</th>
+          <th>พื้นที่เกิดเหตุ</th>
+          <th>จำนวน (ครั้ง)</th>
+          <th>รวมค่าปรับ (บาท)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td style="text-align: left; padding-left: 10px;">ส่วนกลาง</td><td id="fine-count-1"></td><td id="fine-total-1"></td></tr>
+        <tr><td>2</td><td style="text-align: left; padding-left: 10px;">อาคารสิริวิทยา</td><td id="fine-count-2"></td><td id="fine-total-2"></td></tr>
+        <tr><td>3</td><td style="text-align: left; padding-left: 10px;">ศูนย์การเรียนรู้มหิดล</td><td id="fine-count-3"></td><td id="fine-total-3"></td></tr>
+        <tr><td>4</td><td style="text-align: left; padding-left: 10px;">มหิดลสิทธาคาร</td><td id="fine-count-4"></td><td id="fine-total-4"></td></tr>
+        <tr><td>5</td><td style="text-align: left; padding-left: 10px;">สิรีรุกขชาติ</td><td id="fine-count-5"></td><td id="fine-total-5"></td></tr>
+        <tr><td>6</td><td style="text-align: left; padding-left: 10px;">หอพักนักศึกษา</td><td id="fine-count-6"></td><td id="fine-total-6"></td></tr>
+      </tbody>
+    </table>
+    <br>
+
+    <!-- ตารางที่ 4 -->
+    <div class="sub-title">4. รายงานความพึงพอใจจากการใช้บริการ</div>
+    <table class="doc-table doc-table-sec">
+      <thead>
+        <tr>
+          <th style="width: 7%;">ลำดับ</th>
+          <th style="width: 21%;">พื้นที่รับผิดชอบ</th>
+          <th style="width: 14%;">จำนวนผู้ตอบ<br>แบบสอบถาม</th>
+          <th style="width: 11.6%;">การรักษา<br>ความปลอดภัย</th>
+          <th style="width: 11.6%;">การจัดการ<br>จราจร</th>
+          <th style="width: 11.6%;">การให้บริการ</th>
+          <th style="width: 11.6%;">การแต่งกาย</th>
+          <th style="width: 11.6%;">ความสุภาพ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td style="text-align: left; padding-left: 10px;">ส่วนกลาง</td><td id="sat-count-1">-</td><td id="sat-c1-1">-</td><td id="sat-c2-1">-</td><td id="sat-c3-1">-</td><td id="sat-c4-1">-</td><td id="sat-c5-1">-</td></tr>
+        <tr><td>2</td><td style="text-align: left; padding-left: 10px;">อาคารสิริวิทยา</td><td id="sat-count-2">-</td><td id="sat-c1-2">-</td><td id="sat-c2-2">-</td><td id="sat-c3-2">-</td><td id="sat-c4-2">-</td><td id="sat-c5-2">-</td></tr>
+        <tr><td>3</td><td style="text-align: left; padding-left: 10px;">ศูนย์การเรียนรู้มหิดล</td><td id="sat-count-3">-</td><td id="sat-c1-3">-</td><td id="sat-c2-3">-</td><td id="sat-c3-3">-</td><td id="sat-c4-3">-</td><td id="sat-c5-3">-</td></tr>
+        <tr><td>4</td><td style="text-align: left; padding-left: 10px;">มหิดลสิทธาคาร</td><td id="sat-count-4">-</td><td id="sat-c1-4">-</td><td id="sat-c2-4">-</td><td id="sat-c3-4">-</td><td id="sat-c4-4">-</td><td id="sat-c5-4">-</td></tr>
+        <tr><td>5</td><td style="text-align: left; padding-left: 10px;">สิรีรุกขชาติ</td><td id="sat-count-5">-</td><td id="sat-c1-5">-</td><td id="sat-c2-5">-</td><td id="sat-c3-5">-</td><td id="sat-c4-5">-</td><td id="sat-c5-5">-</td></tr>
+        <tr><td>6</td><td style="text-align: left; padding-left: 10px;">หอพักนักศึกษา</td><td id="sat-count-6">-</td><td id="sat-c1-6">-</td><td id="sat-c2-6">-</td><td id="sat-c3-6">-</td><td id="sat-c4-6">-</td><td id="sat-c5-6">-</td></tr>
+      </tbody>
+    </table>
+    <br>
+
+    <!-- ส่วนท้ายเอกสาร -->
+    <div style="margin-left: 2.5cm; font-size: 16pt; margin-top: 10px;">
+      จึงเรียนมาเพื่อโปรดทราบ
+    </div>
+
+    <div style="float: right; text-align: center; margin-right: 1cm; margin-top: 1.5cm; font-size: 16pt; line-height: 1.5;">
+      (นายยุทธภูมิ ญานุเพิ่ม)<br>
+      หัวหน้างานจราจรและความปลอดภัย
+    </div>
+    <div style="clear: both;"></div>
+
+    <div class="doc-footer">
+    รหัสเอกสาร (Doc. No.): OPPE-01-F-10-01 | ฉบับที่ (Rev. No.): 00 | วันที่บังคับใช้ (Effective Date): 01/11/2569 | 1
+    </div>
+  </div> <!-- สิ้นสุดหน้าเอกสาร -->
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  
+</body>
+</html>
