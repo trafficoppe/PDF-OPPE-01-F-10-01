@@ -189,9 +189,10 @@ table.doc-table-sec td { /* กำหนดรูปแบบสำหรับ�
       
       /* สร้าง Footer ที่มุมล่างขวา พร้อมใส่เลขหน้า (page) */
       @bottom-right {
-          content: "รหัสเอกสาร (Doc. No.): OPPE-01-F-10-01 | ฉบับที่ (Rev. No.): 00 | วันที่บังคับใช้ (Effective Date): 01/11/2026 | " counter(page);
+          content: "รหัสเอกสาร (Doc. No.): OPPE-10-F-01-01 | ฉบับที่ (Rev. No.): 00 | วันที่บังคับใช้ (Effective Date): 01/11/2026 | " counter(page) "/" counter(pages);
           font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
-          font-size: 12pt; /* ปรับขนาดฟอนต์ของ Footer ให้พอดีกระดาษ */
+          font-size: 10pt; /* ให้ Footer สองภาษาอยู่บรรทัดเดียว */
+          white-space: nowrap;
           color: #333;
       }
   }
